@@ -1,0 +1,435 @@
+{
+ "claims": [
+  {
+   "claim": "この分野の知見はどこに集まっているか（媒体・言語圏）",
+   "status": "根拠あり"
+  },
+  {
+   "claim": "AWS公式のインシデント対応・フォレンジック原典では、どのログをどの目的で参照すべきとされているか",
+   "status": "根拠あり"
+  },
+  {
+   "claim": "どのログは事前有効化が必須で、事後に遡れないか。保存期間はどれくらいか（どこで失敗するか）",
+   "status": "根拠あり"
+  },
+  {
+   "claim": "各ログで何が証明でき、何が証明できないか（粒度・欠落・改ざん耐性）",
+   "status": "根拠あり"
+  },
+  {
+   "claim": "EC2／ネットワーク／データベース／ストレージなど、対象別に必要なログはどう分かれるか",
+   "status": "根拠あり"
+  },
+  {
+   "claim": "その一覧の元になった原典・ガイドはあるか",
+   "status": "根拠あり"
+  }
+ ],
+ "levels": {
+  "lv1": {
+   "answers": [
+    {
+     "claim": "AWS公式のインシデント対応・フォレンジック原典では、どのログをどの目的で参照すべきとされているか",
+     "sentences": [
+      {
+       "quotes": [
+        {
+         "file": "aws-sec04-bp01-logging.md",
+         "line": 52,
+         "text": "AWS CloudTrail Logs, VPC Flow Logs, and Route 53 resolver query logs are the basic logging sources to support security investigations in AWS."
+        }
+       ],
+       "text": "AWSは、セキュリティ調査の基本ログとしてCloudTrail、VPC Flow Logs、Route 53リゾルバークエリログの3つを挙げています。"
+      },
+      {
+       "quotes": [
+        {
+         "file": "aws-sec04-bp01-logging.md",
+         "line": 54,
+         "text": "such as Elastic Load Balancing logs, AWS WAF logs, AWS Config recorder logs,"
+        }
+       ],
+       "text": "それ以外にも、ELBログ、WAFログ、Configの記録ログなど、基本ログでは捕捉できないサービスログがあります。"
+      }
+     ]
+    },
+    {
+     "claim": "どのログは事前有効化が必須で、事後に遡れないか。保存期間はどれくらいか（どこで失敗するか）",
+     "sentences": [
+      {
+       "quotes": [
+        {
+         "file": "aws-s3-server-access-logging.md",
+         "line": 24,
+         "text": "By default, Amazon S3 doesn't collect server access logs."
+        }
+       ],
+       "text": "S3サーバーアクセスログは既定では収集されないため、有効化していない期間の記録は存在しません。"
+      },
+      {
+       "quotes": [
+        {
+         "file": "aws-sec04-bp01-logging.md",
+         "line": 48,
+         "text": "90-day retention of management events"
+        }
+       ],
+       "text": "CloudTrailの管理イベントは、既定のイベント履歴では90日分しか遡れません。"
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "answer": [
+      {
+       "quotes": [
+        {
+         "file": "aws-sec04-bp01-logging.md",
+         "line": 52,
+         "text": "AWS CloudTrail Logs, VPC Flow Logs, and Route 53 resolver query logs are the basic logging sources to support security investigations in AWS."
+        }
+       ],
+       "text": "CloudTrail、VPC Flow Logs、Route 53リゾルバークエリログです。"
+      }
+     ],
+     "q": "AWSがセキュリティ調査の基本ログとする3つは何ですか？"
+    },
+    {
+     "answer": [
+      {
+       "quotes": [
+        {
+         "file": "aws-s3-server-access-logging.md",
+         "line": 24,
+         "text": "By default, Amazon S3 doesn't collect server access logs."
+        }
+       ],
+       "text": "いいえ。既定では収集されません。"
+      }
+     ],
+     "q": "S3サーバーアクセスログは、有効化しなくても後から取得できますか？"
+    }
+   ],
+   "summary": [
+    {
+     "quotes": [
+      {
+       "file": "aws-sec04-bp01-logging.md",
+       "line": 52,
+       "text": "AWS CloudTrail Logs, VPC Flow Logs, and Route 53 resolver query logs are the basic logging sources to support security investigations in AWS."
+      }
+     ],
+     "text": "AWS上のフォレンジックでは、まず「誰が何をしたか」のCloudTrail、「どの通信があったか」のVPC Flow Logs、「どの名前を引いたか」のRoute 53リゾルバークエリログが基本になります。"
+    },
+    {
+     "quotes": [
+      {
+       "file": "aws-sir-guide-collect-artifacts.md",
+       "line": 14,
+       "text": "service/control plane logs (CloudTrail, Amazon S3 data events, VPC Flow Logs)"
+      }
+     ],
+     "text": "AWSのインシデント対応ガイドも、収集すべきアーティファクトとしてサービス／コントロールプレーンログを挙げています。"
+    }
+   ],
+   "terms": [
+    {
+     "sentences": [
+      {
+       "quotes": [
+        {
+         "file": "aws-sec04-bp01-logging.md",
+         "line": 48,
+         "text": "AWS CloudTrail is a logging service that tracks API calls made against an AWS account"
+        }
+       ],
+       "text": "AWSアカウントに対するAPIコールを追跡するログ記録サービスです。"
+      }
+     ],
+     "term": "CloudTrail"
+    },
+    {
+     "sentences": [
+      {
+       "quotes": [
+        {
+         "file": "aws-sir-guide-appendix-a-logging-events.md",
+         "line": 25,
+         "text": "VPC フローログを使用すると、VPC 内のネットワークインターフェイスとの間で行き来する IP トラフィックの情報をキャプチャできます。"
+        }
+       ],
+       "text": "ネットワークインターフェイスを行き来するIPトラフィックの情報を記録するものです。"
+      }
+     ],
+     "term": "VPC Flow Logs"
+    }
+   ]
+  },
+  "lv2": {
+   "answers": [
+    {
+     "claim": "各ログで何が証明でき、何が証明できないか（粒度・欠落・改ざん耐性）",
+     "sentences": [
+      {
+       "quotes": [
+        {
+         "file": "aws-route53-resolver-query-logs.md",
+         "line": 52,
+         "text": "logs only unique queries, not queries that VPC Resolver is able to respond to from the cache."
+        }
+       ],
+       "text": "Route 53リゾルバークエリログは一意なクエリだけを記録し、キャッシュで応答できたクエリは記録されません。"
+      },
+      {
+       "quotes": [
+        {
+         "file": "aws-cloudfront-access-logs.md",
+         "line": 47,
+         "text": "entry might not be delivered at all."
+        }
+       ],
+       "text": "CloudFrontの標準ログは、エントリが全く配信されない場合があるため、欠落を前提に読む必要があります。"
+      },
+      {
+       "quotes": [
+        {
+         "file": "aws-sir-guide-appendix-a-logging-events.md",
+         "line": 13,
+         "text": "ログファイルの検証は、セキュリティおよびフォレンジック調査で非常に重要です。"
+        }
+       ],
+       "text": "CloudTrailはログファイルの整合性検証で改ざんの有無を判断でき、ガイドはこの検証をフォレンジックで非常に重要としています。"
+      }
+     ]
+    },
+    {
+     "claim": "EC2／ネットワーク／データベース／ストレージなど、対象別に必要なログはどう分かれるか",
+     "sentences": [
+      {
+       "quotes": [
+        {
+         "file": "aws-aurora-mysql-auditing.md",
+         "line": 14,
+         "text": "enable the collection of audit logs by setting several DB"
+        }
+       ],
+       "text": "Aurora MySQLの監査は、DBクラスタパラメータを設定して監査ログ収集を有効化する方式です。"
+      },
+      {
+       "quotes": [
+        {
+         "file": "aws-config-how-it-works.md",
+         "line": 28,
+         "text": "it maintains historical records of the configuration items of your resources from the time you"
+        }
+       ],
+       "text": "AWS Configは、レコーダーを開始した時点からの設定項目の履歴を保持します。"
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "answer": [
+      {
+       "quotes": [
+        {
+         "file": "aws-route53-resolver-query-logs.md",
+         "line": 52,
+         "text": "logs only unique queries, not queries that VPC Resolver is able to respond to from the cache."
+        }
+       ],
+       "text": "キャッシュで応答できたクエリは記録されないためです。"
+      }
+     ],
+     "q": "DNSクエリがRoute 53リゾルバークエリログに無いことは、その名前引きが無かった証明になりますか？"
+    },
+    {
+     "answer": [
+      {
+       "quotes": [
+        {
+         "file": "aws-guardduty-data-sources.md",
+         "line": 111,
+         "text": "duplicate stream of flow logs. You don't need to create or configure VPC flow logs"
+        }
+       ],
+       "text": "GuardDutyは独自の複製ストリームを使うため、自アカウントのFlow Logs設定はGuardDutyの分析には不要です。ただし自分の調査用には別途設定が必要です。"
+      }
+     ],
+     "q": "GuardDutyがFlow Logsを見ているなら、自前のVPC Flow Logsは不要ですか？"
+    }
+   ],
+   "summary": [
+    {
+     "quotes": [
+      {
+       "file": "aws-sec04-bp01-logging.md",
+       "line": 64,
+       "text": "Customers generally have between three months to one year of logs readily available for querying, with retention of up to seven years."
+      }
+     ],
+     "text": "保持期間の目安として、AWSは一般に3か月から1年分を即時検索可能にし、最大7年保持する例を示しています。"
+    },
+    {
+     "quotes": [
+      {
+       "file": "aws-guardduty-data-sources.md",
+       "line": 65,
+       "text": "through an independent and duplicated stream of events and analyzes your CloudTrail event"
+      }
+     ],
+     "text": "GuardDutyはCloudTrailイベントを独立した複製ストリームで分析しており、検出結果は原本ログの代替にはなりません。"
+    }
+   ],
+   "terms": [
+    {
+     "sentences": [
+      {
+       "quotes": [
+        {
+         "file": "aws-sir-guide-appendix-a-logging-events.md",
+         "line": 21,
+         "text": "Amazon S3 アクセスログ - Amazon S3 バケットに機密情報を保存する場合、S3 アクセスログを有効にして、データのすべてのアップロード、ダウンロード、変更を記録できます。"
+        }
+       ],
+       "text": "S3バケットへのアップロード、ダウンロード、変更を記録するログで、バケット自体の変更を記録するCloudTrailとは別個に追加されます。"
+      }
+     ],
+     "term": "S3アクセスログ"
+    }
+   ]
+  },
+  "lv3": {
+   "answers": [
+    {
+     "claim": "その一覧の元になった原典・ガイドはあるか",
+     "sentences": [
+      {
+       "quotes": [
+        {
+         "file": "aws-sec04-bp01-logging.md",
+         "line": 54,
+         "text": "Appendix A: Cloud capability"
+        }
+       ],
+       "text": "SEC04-BP01は全リストの参照先として、Security Incident Response Guideの付録Aを指定しています。"
+      },
+      {
+       "quotes": [
+        {
+         "file": "aws-sir-guide-appendix-a-logging-events.md",
+         "line": 27,
+         "text": "AWS WAF ログ - AWS WAF は、サービスで検査したすべてのウェブリクエストの完全なログ記録をサポートするようになりました。"
+        }
+       ],
+       "text": "付録A日本語版はCloudTrail、Config、S3アクセスログ、CloudWatch Logs、VPCフローログ、WAFログを並べています。"
+      }
+     ]
+    },
+    {
+     "claim": "どのログは事前有効化が必須で、事後に遡れないか。保存期間はどれくらいか（どこで失敗するか）",
+     "sentences": [
+      {
+       "quotes": [
+        {
+         "file": "aws-sec04-bp01-logging.md",
+         "line": 48,
+         "text": "which retains CloudTrail logs for up to seven years"
+        }
+       ],
+       "text": "長期保持には証跡かCloudTrail Lakeが必要で、Lakeは最大7年保持とSQL検索を提供します。"
+      },
+      {
+       "quotes": [
+        {
+         "file": "aws-ssm-session-manager-logging.md",
+         "line": 18,
+         "text": "nodes using Session Manager over the past 30 days."
+        }
+       ],
+       "text": "Session Managerの接続レポートは過去30日分が対象で、それ以前はS3やCloudWatch Logsへのセッションログ保存が前提になります。"
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "answer": [
+      {
+       "quotes": [
+        {
+         "file": "aws-sec04-bp01-logging.md",
+         "line": 54,
+         "text": "Appendix A: Cloud capability"
+        }
+       ],
+       "text": "AWS Security Incident Response Guideの付録Aです。"
+      }
+     ],
+     "q": "SEC04-BP01が「全リスト」として参照する文書は何ですか？"
+    }
+   ],
+   "summary": [
+    {
+     "quotes": [
+      {
+       "file": "aws-sec04-bp01-logging.md",
+       "line": 44,
+       "text": "Ahead of a security investigation, you need to capture relevant logs to retroactively reconstruct activity in an AWS account."
+      }
+     ],
+     "text": "SEC04-BP01の要点は、調査の前にログを取得しておかなければアカウント内の活動を遡って再構成できない、という事前準備の原則です。"
+    }
+   ],
+   "terms": [
+    {
+     "sentences": [
+      {
+       "quotes": [
+        {
+         "file": "aws-sir-guide-collect-artifacts.md",
+         "line": 14,
+         "text": "service/control plane logs (CloudTrail, Amazon S3 data events, VPC Flow Logs)"
+        }
+       ],
+       "text": "インシデント対応ガイドが収集対象として挙げる、API操作とサービス側の記録の総称です。"
+      }
+     ],
+     "term": "サービス／コントロールプレーンログ"
+    }
+   ]
+  }
+ },
+ "people_places": [
+  {
+   "quotes": [
+    {
+     "file": "aws-sec04-bp01-logging.md",
+     "line": 54,
+     "text": "For a full list of logging and monitoring options, see"
+    }
+   ],
+   "text": "知見の中心はAWS公式ドキュメントで、Well-Architected Security PillarのSEC04-BP01がSecurity Incident Response Guide付録Aへ案内しています。"
+  },
+  {
+   "quotes": [
+    {
+     "file": "aws-sir-guide-appendix-a-logging-events.md",
+     "line": 9,
+     "text": "ログ記録とイベント"
+    }
+   ],
+   "text": "同ガイドには日本語版があり、付録A「ログ記録とイベント」で主要ログが定義されています。"
+  }
+ ],
+ "question": "AWS上のシステムをフォレンジックする時、参考とすべきAWSのログは何があるか",
+ "stopped": "調査の論点の全部に原文の場所が付いたため",
+ "title": "AWSフォレンジックのログ表",
+ "unresolved": [
+  "AWS Security Incident Response Guide 2020年版PDFのAWS公式ホスト上の直接URLは見つからなかった（現行HTML版で代替）",
+  "NIST SP 800-201 は今回の範囲（AWS公式）では未取得",
+  "Network FirewallログとCloudTrailデータイベントのサービス別ページは、対象システムに含まれる場合の追加調査事項"
+ ]
+}
