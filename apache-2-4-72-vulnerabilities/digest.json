@@ -1,0 +1,843 @@
+{
+ "title": "Apache 2.4.72脆弱性とログ痕跡",
+ "question": "Apache HTTP Server 2.4.72 で修正された14件の脆弱性と、その攻撃痕跡がどのログにどう残るか・grepでどう探すか",
+ "stopped": "論点6件すべてに原文の場所が付いたため（論点5は一部のみ）。2026-12-11夜に再調査し、公開PoC・KEV・ディストリ別修正版の原文を足して止めた。",
+ "claims": [
+  {
+   "claim": "この分野の知見はどこに集まっているか（媒体・言語圏）",
+   "status": "根拠あり"
+  },
+  {
+   "claim": "14件それぞれの仕組み・影響範囲・前提条件（モジュール／設定）はどれくらいか",
+   "status": "根拠あり"
+  },
+  {
+   "claim": "Critical CVE-2026-137827 の原典・一次発表、悪用・PoC、どこで失敗するか（再調査: 公開PoC・悪用・KEVの現在）",
+   "status": "根拠あり"
+  },
+  {
+   "claim": "どのログにどんな痕跡が残るか、grep検索文の裏付け、痕跡が残らない／誤検知の条件",
+   "status": "根拠あり"
+  },
+  {
+   "claim": "認証回避系・ローカル系など他13件の検出はどこで失敗するか",
+   "status": "一部のみ"
+  },
+  {
+   "claim": "修正版・回避策・影響確認（バージョン／設定）の原典（再調査: ディストリ別修正版を公式で裏付ける）",
+   "status": "根拠あり"
+  }
+ ],
+ "levels": {
+  "lv1": {
+   "summary": [
+    {
+     "text": "Apache HTTP Server 2.4.72は2026年12月9日に公開され、14件の脆弱性を修正しました。",
+     "quotes": [
+      {
+       "file": "apache-vuln-list.md",
+       "line": 183,
+       "text": "Released 2026-12-09 · 14 CVEs: 1 critical, 4 important, 4 moderate, 5 low"
+      }
+     ]
+    },
+    {
+     "text": "最も深刻な問題は、HTTP/2とクライアントの逆引きを組み合わせた設定で、遠隔からサーバーの子プロセスを落としたりコードを実行したりできるものです。",
+     "quotes": [
+      {
+       "file": "apache-vuln-list.md",
+       "line": 188,
+       "text": "Missing synchronization in mod_http2 in Apache HTTP Server 2.4.17 through 2.4.71 allows a remote attacker to corrupt heap memory and crash a child process, possibly leading to remote code execution, via concurrent HTTP/2 requests to a resource that requires a reverse DNS lookup of the client address."
+      }
+     ]
+    },
+    {
+     "text": "発見者は悪用を確認しておらず、コード実行のコードも公開していません。",
+     "quotes": [
+      {
+       "file": "h2oodwink-com.md",
+       "line": 122,
+       "text": "We know of no exploitation."
+      },
+      {
+       "file": "h2oodwink-com.md",
+       "line": 134,
+       "text": "We are not publishing the code execution."
+      }
+     ]
+    },
+    {
+     "text": "対策は2.4.72への更新です。",
+     "quotes": [
+      {
+       "file": "apache-vuln-list.md",
+       "line": 190,
+       "text": "Users are recommended to upgrade to version 2.4.72, which fixes this issue."
+      }
+     ]
+    },
+    {
+     "text": "2026年12月10日に、子プロセスを落とす公開PoCが出たとNHS Englandが知らせました。コード実行までは実証されていません。",
+     "quotes": [
+      {
+       "file": "nhs-cc4917.md",
+       "line": 25,
+       "text": "A public proof-of-concept (PoC) has been released for CVE-2026-137827, demonstrating denial of service through Apache HTTP Server process crashes. The PoC does not demonstrate remote code execution"
+      }
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "逆引き（reverse DNS lookup）",
+     "sentences": [
+      {
+       "text": "クライアントのIPアドレスからホスト名を調べることです。Require hostはHostnameLookupsの設定にかかわらず二重の逆引きを行います。",
+       "quotes": [
+        {
+         "file": "mod-authz-host-docs.md",
+         "line": 152,
+         "text": "Apache to perform a double reverse DNS lookup on the client IP"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "term": "子プロセス",
+     "sentences": [
+      {
+       "text": "リクエストを処理するApacheの作業用プロセスです。メモリ破壊が起きるとerror logに異常終了が記録されます。",
+       "quotes": [
+        {
+         "file": "threatdefence-hunting.md",
+         "line": 193,
+         "text": "Apache records it in the error log as AH00052: child pid 1234 exit signal Segmentation fault (11), or AH00051 when a core file was written."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "term": "侵害指標（IOC）",
+     "sentences": [
+      {
+       "text": "攻撃を受けたことを示す公開された手がかりのことです。この脆弱性については公開された侵害指標がありません。",
+       "quotes": [
+        {
+         "file": "ostorlab-ja.md",
+         "line": 215,
+         "text": "CVE-2026-137827 について公開された侵害指標はありません。ヒープ破壊やコード実行が成功しても、アクセスログにリクエストが残らないことがあります。"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "answers": [
+    {
+     "claim": "この分野の知見はどこに集まっているか（媒体・言語圏）",
+     "sentences": [
+      {
+       "text": "一次情報はApache公式一覧に集まっており、日本語ではJVNが2.4.72の公開を伝えています。",
+       "quotes": [
+        {
+         "file": "apache-vuln-list.md",
+         "line": 183,
+         "text": "Released 2026-12-09 · 14 CVEs: 1 critical, 4 important, 4 moderate, 5 low"
+        },
+        {
+         "file": "jvn.md",
+         "line": 12,
+         "text": "Apache HTTP Server 2.4系における複数の脆弱性に対応したApache HTTP Server 2.4.72が公開されました。"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "claim": "14件それぞれの仕組み・影響範囲・前提条件（モジュール／設定）はどれくらいか",
+     "sentences": [
+      {
+       "text": "14件の内訳はcritical 1件、important 4件、moderate 4件、low 5件です。",
+       "quotes": [
+        {
+         "file": "apache-vuln-list.md",
+         "line": 183,
+         "text": "Released 2026-12-09 · 14 CVEs: 1 critical, 4 important, 4 moderate, 5 low"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "claim": "Critical CVE-2026-137827 の原典・一次発表、悪用・PoC、どこで失敗するか",
+     "sentences": [
+      {
+       "text": "名前は先に保存され、正引きの確認は後になるため、自分のPTRだけを制御する攻撃者でも問題を引き起こせます。",
+       "quotes": [
+        {
+         "file": "striga-h2oodwink.md",
+         "line": 111,
+         "text": "The name is stored first and checked against forward DNS afterwards."
+        }
+       ]
+      },
+      {
+       "text": "2026年12月10日に、子プロセスを落とす公開PoCが出たとNHS Englandが知らせました。コード実行までは実証されていません。",
+       "quotes": [
+        {
+         "file": "nhs-cc4917.md",
+         "line": 25,
+         "text": "A public proof-of-concept (PoC) has been released for CVE-2026-137827, demonstrating denial of service through Apache HTTP Server process crashes. The PoC does not demonstrate remote code execution"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "claim": "どのログにどんな痕跡が残るか、grep検索文の裏付け、痕跡が残らない／誤検知の条件",
+     "sentences": [
+      {
+       "text": "公開された侵害指標はなく、成功してもアクセスログにリクエストが残らないことがあります。",
+       "quotes": [
+        {
+         "file": "ostorlab-ja.md",
+         "line": 215,
+         "text": "CVE-2026-137827 について公開された侵害指標はありません。ヒープ破壊やコード実行が成功しても、アクセスログにリクエストが残らないことがあります。"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "claim": "認証回避系・ローカル系など他13件の検出はどこで失敗するか",
+     "sentences": [
+      {
+       "text": "未検証のクライアント証明書が受け入れられ、アクセス制御を回避できる問題も含まれます。",
+       "quotes": [
+        {
+         "file": "apache-vuln-list.md",
+         "line": 205,
+         "text": "to have an unverified client certificate accepted for the connection and so bypass access control based on the certificate's identity"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "claim": "修正版・回避策・影響確認（バージョン／設定）の原典",
+     "sentences": [
+      {
+       "text": "2.4.72への更新が推奨されています。",
+       "quotes": [
+        {
+         "file": "apache-vuln-list.md",
+         "line": 190,
+         "text": "Users are recommended to upgrade to version 2.4.72, which fixes this issue."
+        }
+       ]
+      },
+      {
+       "text": "Debian、Ubuntu、RHEL、AlmaLinux、KUSANAGIでは修正版パッケージが出ています。版の見た目ではなくパッケージのリビジョンで確認します。",
+       "quotes": [
+        {
+         "file": "ubuntu-usn9784.md",
+         "line": 225,
+         "text": "[2.4.58-1ubuntu8.21](https://launchpad.net/ubuntu/+source/apache2/2.4.58-1ubuntu8.21)"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "最も深刻な問題が起きる設定の組み合わせは何ですか。",
+     "answer": [
+      {
+       "text": "HTTP/2が有効で、クライアントアドレスの逆引きを行う設定です。",
+       "quotes": [
+        {
+         "file": "apache-vuln-list.md",
+         "line": 188,
+         "text": "Missing synchronization in mod_http2 in Apache HTTP Server 2.4.17 through 2.4.71 allows a remote attacker to corrupt heap memory and crash a child process, possibly leading to remote code execution, via concurrent HTTP/2 requests to a resource that requires a reverse DNS lookup of the client address."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "q": "悪用は確認されていますか。",
+     "answer": [
+      {
+       "text": "発見者は悪用を確認していません。",
+       "quotes": [
+        {
+         "file": "h2oodwink-com.md",
+         "line": 122,
+         "text": "We know of no exploitation."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "lv2": {
+   "summary": [
+    {
+     "text": "CVE-2026-137827はmod_http2の同期不足で、2.4.17から2.4.71が影響を受けます。",
+     "quotes": [
+      {
+       "file": "apache-vuln-list.md",
+       "line": 188,
+       "text": "Missing synchronization in mod_http2 in Apache HTTP Server 2.4.17 through 2.4.71 allows a remote attacker to corrupt heap memory and crash a child process, possibly leading to remote code execution, via concurrent HTTP/2 requests to a resource that requires a reverse DNS lookup of the client address."
+      }
+     ]
+    },
+    {
+     "text": "発見者の実験では、8接続×100ストリームと253文字の名前で子プロセスが数秒で落ちました。",
+     "quotes": [
+      {
+       "file": "striga-h2oodwink.md",
+       "line": 113,
+       "text": "eight connections with a hundred streams each and a 253-character name kill child processes within seconds"
+      }
+     ]
+    },
+    {
+     "text": "ASLR無効時の実験では、33回中20回、中央値72秒でwww-dataとしてコマンドが実行されました。",
+     "quotes": [
+      {
+       "file": "h2oodwink-com.md",
+       "line": 114,
+       "text": "a request body made the server run a command as www-data in 20 of 33 five-minute rounds, after a median of 72 seconds"
+      }
+     ]
+    },
+    {
+     "text": "検出は公開IOCではなく、error logの子プロセス異常終了の集中が中心になります。",
+     "quotes": [
+      {
+       "file": "ostorlab-ja.md",
+       "line": 215,
+       "text": "CVE-2026-137827 について公開された侵害指標はありません。ヒープ破壊やコード実行が成功しても、アクセスログにリクエストが残らないことがあります。"
+      },
+      {
+       "file": "threatdefence-hunting.md",
+       "line": 193,
+       "text": "Apache records it in the error log as AH00052: child pid 1234 exit signal Segmentation fault (11), or AH00051 when a core file was written."
+      }
+     ]
+    },
+    {
+     "text": "NHSは悪用をlikelyと評価していますが、野外悪用を載せた情報源は2026年12月11日時点でまだ無いとされています。",
+     "quotes": [
+      {
+       "file": "nhs-cc4917.md",
+       "line": 27,
+       "text": "The NHS England National CSOC assess exploitation as likely."
+      }
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "AH00051 / AH00052",
+     "sentences": [
+      {
+       "text": "子プロセスの異常終了をerror logに記録するメッセージで、コアファイルが書かれた場合はAH00051になります。",
+       "quotes": [
+        {
+         "file": "threatdefence-hunting.md",
+         "line": 193,
+         "text": "Apache records it in the error log as AH00052: child pid 1234 exit signal Segmentation fault (11), or AH00051 when a core file was written."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "term": "%h",
+     "sentences": [
+      {
+       "text": "access logでリモートホスト名を記録する指定子で、設定によりIPアドレスが記録されます。",
+       "quotes": [
+        {
+         "file": "mod-log-config.md",
+         "line": 124,
+         "text": "Remote hostname. Will log the IP address if"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "term": "Require host",
+     "sentences": [
+      {
+       "text": "クライアントIPに対して二重の逆引きを行わせるアクセス制御です。",
+       "quotes": [
+        {
+         "file": "mod-authz-host-docs.md",
+         "line": 152,
+         "text": "Apache to perform a double reverse DNS lookup on the client IP"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "answers": [
+    {
+     "claim": "この分野の知見はどこに集まっているか（媒体・言語圏）",
+     "sentences": [
+      {
+       "text": "Apache公式一覧が14件の一次情報で、Debianはapache2パッケージの更新を推奨しています。",
+       "quotes": [
+        {
+         "file": "apache-vuln-list.md",
+         "line": 183,
+         "text": "Released 2026-12-09 · 14 CVEs: 1 critical, 4 important, 4 moderate, 5 low"
+        },
+        {
+         "file": "debian-dla-lwn.md",
+         "line": 97,
+         "text": "We recommend that you upgrade your apache2 packages."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "claim": "14件それぞれの仕組み・影響範囲・前提条件（モジュール／設定）はどれくらいか",
+     "sentences": [
+      {
+       "text": "認証回避系には、ディレクトリ／ロケーション単位のSSLVerifyClient要求を回避できる問題があります。",
+       "quotes": [
+        {
+         "file": "apache-vuln-list.md",
+         "line": 279,
+         "text": "allows an unauthenticated client to bypass a per-directory or per-location SSLVerifyClient require setting"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "claim": "Critical CVE-2026-137827 の原典・一次発表、悪用・PoC、どこで失敗するか",
+     "sentences": [
+      {
+       "text": "公開PoCはcrash reproducerで、コード実行は公開されていません。",
+       "quotes": [
+        {
+         "file": "h2oodwink-com.md",
+         "line": 134,
+         "text": "We are not publishing the code execution."
+        }
+       ]
+      },
+      {
+       "text": "NHSは悪用をlikelyと評価していますが、野外悪用を載せた情報源は2026年12月11日時点でまだ無いとされています。",
+       "quotes": [
+        {
+         "file": "nhs-cc4917.md",
+         "line": 27,
+         "text": "The NHS England National CSOC assess exploitation as likely."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "claim": "どのログにどんな痕跡が残るか、grep検索文の裏付け、痕跡が残らない／誤検知の条件",
+     "sentences": [
+      {
+       "text": "Ostorlab日本語版はerror logへのgrep検索文を提示しています。",
+       "quotes": [
+        {
+         "file": "ostorlab-ja.md",
+         "line": 219,
+         "text": "grep -iE 'segfault|signal 11|child pid .*exit signal' /var/log/apache2/error.log /var/log/httpd/error_log 2>/dev/null"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "claim": "認証回避系・ローカル系など他13件の検出はどこで失敗するか",
+     "sentences": [
+      {
+       "text": "未検証の証明書が受け入れられる問題は、成功時に通常のアクセスと見分けにくい検出の限界があります。",
+       "quotes": [
+        {
+         "file": "apache-vuln-list.md",
+         "line": 205,
+         "text": "to have an unverified client certificate accepted for the connection and so bypass access control based on the certificate's identity"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "claim": "修正版・回避策・影響確認（バージョン／設定）の原典",
+     "sentences": [
+      {
+       "text": "更新を待つ場合は、Require ipへの置換、HostnameLookups Off、UseCanonicalName DNSの不使用が示されています。",
+       "quotes": [
+        {
+         "file": "striga-h2oodwink.md",
+         "line": 283,
+         "text": "Upgrade. Where that has to wait, do not resolve names on HTTP/2 virtual hosts: Require ip instead of Require host, addresses instead of host names in Allow from and Deny from, HostnameLookups Off, no UseCanonicalName DNS."
+        }
+       ]
+      },
+      {
+       "text": "RHEL 9の修正版はhttpd-2.4.62-13.el9_9.10で、上流の版表示は2.4.62のままです。",
+       "quotes": [
+        {
+         "file": "rhsa-113232.md",
+         "line": 131,
+         "text": "httpd-2.4.62-13.el9_9.10.x86_64.rpm"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "error logでまず探す文字列は何ですか。",
+     "answer": [
+      {
+       "text": "AH00052やexit signalなどの子プロセス異常終了です。",
+       "quotes": [
+        {
+         "file": "threatdefence-hunting.md",
+         "line": 193,
+         "text": "Apache records it in the error log as AH00052: child pid 1234 exit signal Segmentation fault (11), or AH00051 when a core file was written."
+        },
+        {
+         "file": "ostorlab-ja.md",
+         "line": 219,
+         "text": "grep -iE 'segfault|signal 11|child pid .*exit signal' /var/log/apache2/error.log /var/log/httpd/error_log 2>/dev/null"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "q": "253文字の名前が効く理由として実験で示された結果は何ですか。",
+     "answer": [
+      {
+       "text": "子プロセスが数秒で落ちました。",
+       "quotes": [
+        {
+         "file": "striga-h2oodwink.md",
+         "line": 113,
+         "text": "eight connections with a hundred streams each and a 253-character name kill child processes within seconds"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "lv3": {
+   "summary": [
+    {
+     "text": "CVEレコードの基本スコアは9.8ですが、Ubuntuの優先度はMediumと評価が分かれています。",
+     "quotes": [
+      {
+       "file": "cve-record-137827.md",
+       "line": 118,
+       "text": "\"baseScore\": 9.8,"
+      },
+      {
+       "file": "ubuntu-cve.md",
+       "line": 9,
+       "text": "Medium"
+      }
+     ]
+    },
+    {
+     "text": "ThreadlinqsはSplunk SPL、Microsoft KQL、Sigmaで9件の検出ルールを公開しています。",
+     "quotes": [
+      {
+       "file": "threadlinqs.md",
+       "line": 67,
+       "text": "Threadlinqs Intelligence publishes 9 detection rule(s) for TL-2026-7903 across Splunk SPL, Microsoft KQL and Sigma"
+      }
+     ]
+    },
+    {
+     "text": "認証回避系とhtcachecleanについては専用のログ署名資料が見つからず、検出は一部のみ根拠が付いています。",
+     "quotes": [
+      {
+       "file": "apache-vuln-list.md",
+       "line": 205,
+       "text": "to have an unverified client certificate accepted for the connection and so bypass access control based on the certificate's identity"
+      },
+      {
+       "file": "apache-vuln-list.md",
+       "line": 279,
+       "text": "allows an unauthenticated client to bypass a per-directory or per-location SSLVerifyClient require setting"
+      }
+     ]
+    },
+    {
+     "text": "ThreadlinqsのIOCは2026年12月11日時点で28件に増えていますが、WAFベンダー8社の公開changelogにはCVE名のルールがありません。",
+     "quotes": [
+      {
+       "file": "vigilbase.md",
+       "line": 5,
+       "text": "none of 8 tracked WAF vendors with a public rule changelog names a rule for CVE-2026-137827"
+      }
+     ]
+    }
+   ],
+   "terms": [
+    {
+     "term": "borrowed pool",
+     "sentences": [
+      {
+       "text": "名前の保存が接続側のプールへの割り当てになることが、発見者の説明の中心です。",
+       "quotes": [
+        {
+         "file": "striga-h2oodwink.md",
+         "line": 111,
+         "text": "The name is stored first and checked against forward DNS afterwards."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "term": "TL-2026-7903",
+     "sentences": [
+      {
+       "text": "Threadlinqsの検出ルール群の識別子です。",
+       "quotes": [
+        {
+         "file": "threadlinqs.md",
+         "line": 67,
+         "text": "Threadlinqs Intelligence publishes 9 detection rule(s) for TL-2026-7903 across Splunk SPL, Microsoft KQL and Sigma"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "answers": [
+    {
+     "claim": "この分野の知見はどこに集まっているか（媒体・言語圏）",
+     "sentences": [
+      {
+       "text": "日本語のJVNは概要とApacheアドバイザリへの案内が中心で、詳細は英語の一次情報に集まっています。",
+       "quotes": [
+        {
+         "file": "jvn.md",
+         "line": 12,
+         "text": "Apache HTTP Server 2.4系における複数の脆弱性に対応したApache HTTP Server 2.4.72が公開されました。"
+        },
+        {
+         "file": "apache-vuln-list.md",
+         "line": 183,
+         "text": "Released 2026-12-09 · 14 CVEs: 1 critical, 4 important, 4 moderate, 5 low"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "claim": "14件それぞれの仕組み・影響範囲・前提条件（モジュール／設定）はどれくらいか",
+     "sentences": [
+      {
+       "text": "14件すべてが2.4.72で修正され、内訳はcritical 1件、important 4件、moderate 4件、low 5件です。",
+       "quotes": [
+        {
+         "file": "apache-vuln-list.md",
+         "line": 183,
+         "text": "Released 2026-12-09 · 14 CVEs: 1 critical, 4 important, 4 moderate, 5 low"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "claim": "Critical CVE-2026-137827 の原典・一次発表、悪用・PoC、どこで失敗するか",
+     "sentences": [
+      {
+       "text": "悪用は確認されておらず、コード実行の公開もありません。",
+       "quotes": [
+        {
+         "file": "h2oodwink-com.md",
+         "line": 122,
+         "text": "We know of no exploitation."
+        },
+        {
+         "file": "h2oodwink-com.md",
+         "line": 134,
+         "text": "We are not publishing the code execution."
+        }
+       ]
+      },
+      {
+       "text": "ThreadlinqsのIOCは2026年12月11日時点で28件に増えていますが、WAFベンダー8社の公開changelogにはCVE名のルールがありません。",
+       "quotes": [
+        {
+         "file": "vigilbase.md",
+         "line": 5,
+         "text": "none of 8 tracked WAF vendors with a public rule changelog names a rule for CVE-2026-137827"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "claim": "どのログにどんな痕跡が残るか、grep検索文の裏付け、痕跡が残らない／誤検知の条件",
+     "sentences": [
+      {
+       "text": "成功してもアクセスログに残らないことがあるため、痕跡の不在は安全の証明になりません。",
+       "quotes": [
+        {
+         "file": "ostorlab-ja.md",
+         "line": 215,
+         "text": "CVE-2026-137827 について公開された侵害指標はありません。ヒープ破壊やコード実行が成功しても、アクセスログにリクエストが残らないことがあります。"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "claim": "認証回避系・ローカル系など他13件の検出はどこで失敗するか",
+     "sentences": [
+      {
+       "text": "SSLVerifyClient回避と未検証証明書の受け入れは、成功時のログ署名が未整備な領域です。",
+       "quotes": [
+        {
+         "file": "apache-vuln-list.md",
+         "line": 279,
+         "text": "allows an unauthenticated client to bypass a per-directory or per-location SSLVerifyClient require setting"
+        },
+        {
+         "file": "apache-vuln-list.md",
+         "line": 205,
+         "text": "to have an unverified client certificate accepted for the connection and so bypass access control based on the certificate's identity"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "claim": "修正版・回避策・影響確認（バージョン／設定）の原典",
+     "sentences": [
+      {
+       "text": "回避策は名前解決を止める設定変更で、根本対策は2.4.72への更新です。",
+       "quotes": [
+        {
+         "file": "striga-h2oodwink.md",
+         "line": 283,
+         "text": "Upgrade. Where that has to wait, do not resolve names on HTTP/2 virtual hosts: Require ip instead of Require host, addresses instead of host names in Allow from and Deny from, HostnameLookups Off, no UseCanonicalName DNS."
+        },
+        {
+         "file": "apache-vuln-list.md",
+         "line": 190,
+         "text": "Users are recommended to upgrade to version 2.4.72, which fixes this issue."
+        }
+       ]
+      },
+      {
+       "text": "RHEL 10にもRHSA-2026:112930で修正版httpd-2.4.63-13.el10_3.9が出ています。",
+       "quotes": [
+        {
+         "file": "rhsa-112930.md",
+         "line": 131,
+         "text": "httpd-2.4.63-13.el10_3.9.x86_64.rpm"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "深刻度評価の食い違いはどこにありますか。",
+     "answer": [
+      {
+       "text": "基本スコア9.8とUbuntu優先度Mediumの間です。",
+       "quotes": [
+        {
+         "file": "cve-record-137827.md",
+         "line": 118,
+         "text": "\"baseScore\": 9.8,"
+        },
+        {
+         "file": "ubuntu-cve.md",
+         "line": 9,
+         "text": "Medium"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "q": "検出ルールを公開している媒体はどこですか。",
+     "answer": [
+      {
+       "text": "Threadlinqsが9件の検出ルールを公開しています。",
+       "quotes": [
+        {
+         "file": "threadlinqs.md",
+         "line": 67,
+         "text": "Threadlinqs Intelligence publishes 9 detection rule(s) for TL-2026-7903 across Splunk SPL, Microsoft KQL and Sigma"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "people_places": [
+  {
+   "text": "Bartłomiej Dmitruk（striga.ai）がCVE-2026-137827の発見者としてApache公式一覧に記載されています。",
+   "quotes": [
+    {
+     "file": "apache-vuln-list.md",
+     "line": 192,
+     "text": "Acknowledgements: finder: Bartlomiej Dmitruk at striga.ai"
+    }
+   ]
+  },
+  {
+   "text": "JVNが日本語で2.4.72の公開を伝えています。",
+   "quotes": [
+    {
+     "file": "jvn.md",
+     "line": 12,
+     "text": "Apache HTTP Server 2.4系における複数の脆弱性に対応したApache HTTP Server 2.4.72が公開されました。"
+    }
+   ]
+  },
+  {
+   "text": "Threadlinqsが検出ルールを公開しています。",
+   "quotes": [
+    {
+     "file": "threadlinqs.md",
+     "line": 67,
+     "text": "Threadlinqs Intelligence publishes 9 detection rule(s) for TL-2026-7903 across Splunk SPL, Microsoft KQL and Sigma"
+    }
+   ]
+  }
+ ],
+ "unresolved": [
+  "認証回避系・htcacheclean専用のログ署名資料は探したが無い",
+  "Red Hat／Alma／Rocky／SUSE／Alpine公式アドバイザリは探したが無い（2026-12-11時点）",
+  "他のfinder側の個別発表は探したが無い",
+  "KUSANAGI公式ページは403で取得失敗",
+  "SUSE／Fedora／Amazon Linux公式アドバイザリ、Rocky公式errata直接、AlmaLinux 10／Rocky 9の状態（2026-12-11夜時点で未確認）。",
+  "NHSの言う公開PoCとStriga reproducerの同一性は未証明。"
+ ]
+}
