@@ -1,7 +1,7 @@
 {
  "title": "Apache 2.4.72脆弱性とログ痕跡",
  "question": "Apache HTTP Server 2.4.72 で修正された14件の脆弱性と、その攻撃痕跡がどのログにどう残るか・grepでどう探すか",
- "stopped": "論点6件すべてに原文の場所が付いたため（論点5は一部のみ）。2026-12-11夜に再調査し、公開PoC・KEV・ディストリ別修正版の原文を足して止めた。",
+ "stopped": "論点6件すべてに原文の場所が付いたため（論点5は一部のみ）。2026-12-11夜の再調査と2026-12-15追補（RHEL 8・Alma/Rocky・Amazon・RHEL系一部のみ）を本体へ取り込んで止めた。",
  "claims": [
   {
    "claim": "この分野の知見はどこに集まっているか（媒体・言語圏）",
@@ -281,8 +281,37 @@
      "text": "| httpd24 | 2.4.72-1.el9 |",
      "ja": "KUSANAGIの修正版はhttpd24 2.4.72-1.el9（14件すべて対応）",
      "mark": "〔公式〕"
+    },
+    {
+     "file": "rhsa-113680.md",
+     "line": 44,
+     "text": "mod_http2: mod_http2: race condition in host name lookups can lead to heap corruption and possible RCE (CVE-2026-137827)",
+     "ja": "RHEL 8のRHSA-2026:113680はCVE-2026-137827を対象とする",
+     "mark": "〔公式〕"
+    },
+    {
+     "file": "alma-112930.md",
+     "line": 23,
+     "text": "* mod_http2: mod_http2: race condition in host name lookups can lead to heap corruption and possible RCE (CVE-2026-137827)",
+     "ja": "AlmaLinux 10のALSA-2026:112930のSecurity Fix一覧（mod_http2系6件）",
+     "mark": "〔公式〕"
+    },
+    {
+     "file": "rocky-113232.md",
+     "line": 16,
+     "text": "* mod_http2: mod_http2: race condition in host name lookups can lead to heap corruption and possible RCE (CVE-2026-137827)",
+     "ja": "Rocky Linux 9のRLSA-2026:113232（公式、mod_http2系6件）",
+     "mark": "〔公式〕"
+    },
+    {
+     "file": "amazon-alas-137827.md",
+     "line": 64,
+     "text": "[ALAS2023-2026-3618](https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3618.html)",
+     "ja": "Amazon Linux 2023はALAS2023-2026-3618でFixed（公式）",
+     "mark": "〔公式〕"
     }
-   ]
+   ],
+   "note": " RHEL系errataはmod_http2系6件のみで、mod_ssl系は残る（2026-12-15追補）。"
   }
  ],
  "disagreements": [
@@ -310,8 +339,7 @@
   "他のfinder側の個別発表（Assetnote、Atredis Partners、Security Research Labs等、探したが無い）",
   "認証回避系・htcacheclean専用のログ署名資料（探したが無い）",
   "SigmaHQ/Splunk/Sentinel公式リポジトリの検出ルール（探したが無い。Threadlinqsのみ）",
-  "SUSE／Fedora／Amazon Linuxの公式アドバイザリは再調査でも探したが無い（2026-12-11夜時点）。",
-  "Rocky Linux公式errataページ直接、AlmaLinux 10／Rocky 9の状態は未確認。",
-  "NHS CC-4917本文にPoC公開先へのリンクは無く、公開PoCがStriga reproducerそのものかは未証明。"
+  "NHS CC-4917本文にPoC公開先へのリンクは無く、公開PoCがStriga reproducerそのものかは未証明。",
+  "SUSE／Fedoraの公式アドバイザリは2026-12-15時点でも未確認。RHEL系mod_ssl系（130807/121991/106165）の修正版は未提供。"
  ]
 }

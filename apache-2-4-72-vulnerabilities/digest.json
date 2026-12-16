@@ -1,7 +1,7 @@
 {
  "title": "Apache 2.4.72脆弱性とログ痕跡",
  "question": "Apache HTTP Server 2.4.72 で修正された14件の脆弱性と、その攻撃痕跡がどのログにどう残るか・grepでどう探すか",
- "stopped": "論点6件すべてに原文の場所が付いたため（論点5は一部のみ）。2026-12-11夜に再調査し、公開PoC・KEV・ディストリ別修正版の原文を足して止めた。",
+ "stopped": "論点6件すべてに原文の場所が付いたため（論点5は一部のみ）。2026-12-11夜の再調査と2026-12-15追補（RHEL 8・Alma/Rocky・Amazon・RHEL系一部のみ）を本体へ取り込んで止めた。",
  "claims": [
   {
    "claim": "この分野の知見はどこに集まっているか（媒体・言語圏）",
@@ -83,6 +83,16 @@
        "file": "nhs-cc4917.md",
        "line": 25,
        "text": "A public proof-of-concept (PoC) has been released for CVE-2026-137827, demonstrating denial of service through Apache HTTP Server process crashes. The PoC does not demonstrate remote code execution"
+      }
+     ]
+    },
+    {
+     "text": "RHEL 8にも修正版が出ましたが、RHEL系の更新は14件中6件だけで、残りは後日の更新が要ります。",
+     "quotes": [
+      {
+       "file": "alma-112930.md",
+       "line": 23,
+       "text": "* mod_http2: mod_http2: race condition in host name lookups can lead to heap corruption and possible RCE (CVE-2026-137827)"
       }
      ]
     }
@@ -247,6 +257,16 @@
          "text": "[2.4.58-1ubuntu8.21](https://launchpad.net/ubuntu/+source/apache2/2.4.58-1ubuntu8.21)"
         }
        ]
+      },
+      {
+       "text": "RHEL 8にも修正版が出ましたが、RHEL系の更新は14件中6件だけで、残りは後日の更新が要ります。",
+       "quotes": [
+        {
+         "file": "alma-112930.md",
+         "line": 23,
+         "text": "* mod_http2: mod_http2: race condition in host name lookups can lead to heap corruption and possible RCE (CVE-2026-137827)"
+        }
+       ]
       }
      ]
     }
@@ -338,6 +358,16 @@
        "file": "nhs-cc4917.md",
        "line": 27,
        "text": "The NHS England National CSOC assess exploitation as likely."
+      }
+     ]
+    },
+    {
+     "text": "AlmaLinux 10とRocky Linux 9のerrataもmod_http2系6件の一覧で、mod_ssl系は含まれていません。",
+     "quotes": [
+      {
+       "file": "rocky-113232.md",
+       "line": 16,
+       "text": "* mod_http2: mod_http2: race condition in host name lookups can lead to heap corruption and possible RCE (CVE-2026-137827)"
       }
      ]
     }
@@ -502,6 +532,16 @@
          "text": "httpd-2.4.62-13.el9_9.10.x86_64.rpm"
         }
        ]
+      },
+      {
+       "text": "AlmaLinux 10とRocky Linux 9のerrataもmod_http2系6件の一覧で、mod_ssl系は含まれていません。",
+       "quotes": [
+        {
+         "file": "rocky-113232.md",
+         "line": 16,
+         "text": "* mod_http2: mod_http2: race condition in host name lookups can lead to heap corruption and possible RCE (CVE-2026-137827)"
+        }
+       ]
       }
      ]
     }
@@ -593,6 +633,16 @@
        "file": "vigilbase.md",
        "line": 5,
        "text": "none of 8 tracked WAF vendors with a public rule changelog names a rule for CVE-2026-137827"
+      }
+     ]
+    },
+    {
+     "text": "Amazon Linux 2023はALAS2023-2026-3618でFixedとなり、Amazonの評価はImportant 8.1です。",
+     "quotes": [
+      {
+       "file": "amazon-alas-137827.md",
+       "line": 64,
+       "text": "[ALAS2023-2026-3618](https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3618.html)"
       }
      ]
     }
@@ -757,6 +807,16 @@
          "text": "httpd-2.4.63-13.el10_3.9.x86_64.rpm"
         }
        ]
+      },
+      {
+       "text": "Amazon Linux 2023はALAS2023-2026-3618でFixedとなり、Amazonの評価はImportant 8.1です。",
+       "quotes": [
+        {
+         "file": "amazon-alas-137827.md",
+         "line": 64,
+         "text": "[ALAS2023-2026-3618](https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3618.html)"
+        }
+       ]
       }
      ]
     }
@@ -834,10 +894,9 @@
  ],
  "unresolved": [
   "認証回避系・htcacheclean専用のログ署名資料は探したが無い",
-  "Red Hat／Alma／Rocky／SUSE／Alpine公式アドバイザリは探したが無い（2026-12-11時点）",
   "他のfinder側の個別発表は探したが無い",
   "KUSANAGI公式ページは403で取得失敗",
-  "SUSE／Fedora／Amazon Linux公式アドバイザリ、Rocky公式errata直接、AlmaLinux 10／Rocky 9の状態（2026-12-11夜時点で未確認）。",
-  "NHSの言う公開PoCとStriga reproducerの同一性は未証明。"
+  "NHSの言う公開PoCとStriga reproducerの同一性は未証明。",
+  "SUSE／Fedora公式、RHEL系mod_ssl系修正版（2026-12-15時点）。"
  ]
 }
