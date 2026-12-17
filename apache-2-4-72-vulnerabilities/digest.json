@@ -1,7 +1,7 @@
 {
  "title": "Apache 2.4.72脆弱性とログ痕跡",
  "question": "Apache HTTP Server 2.4.72 で修正された14件の脆弱性と、その攻撃痕跡がどのログにどう残るか・grepでどう探すか",
- "stopped": "論点6件すべてに原文の場所が付いたため（論点5は一部のみ）。2026-12-11夜の再調査と2026-12-15追補（RHEL 8・Alma/Rocky・Amazon・RHEL系一部のみ）を本体へ取り込んで止めた。",
+ "stopped": "論点6件すべてに原文の場所が付いたため（論点5は一部のみ）。2026-12-15追補と2026-12-17追補（JBoss mod_ssl修正、SUSE一部リリース）を本体へ取り込んで止めた。",
  "claims": [
   {
    "claim": "この分野の知見はどこに集まっているか（媒体・言語圏）",
@@ -93,6 +93,16 @@
        "file": "alma-112930.md",
        "line": 23,
        "text": "* mod_http2: mod_http2: race condition in host name lookups can lead to heap corruption and possible RCE (CVE-2026-137827)"
+      }
+     ]
+    },
+    {
+     "text": "JBoss向けのhttpdではmod_sslの問題1件が直りましたが、RHEL本体ではまだです。",
+     "quotes": [
+      {
+       "file": "rhsa-115150.md",
+       "line": 40,
+       "text": "jbcs-httpd24-httpd: mod_ssl UAF in connection shutdown with HTTP/2 (CVE-2026-130807)"
       }
      ]
     }
@@ -267,6 +277,16 @@
          "text": "* mod_http2: mod_http2: race condition in host name lookups can lead to heap corruption and possible RCE (CVE-2026-137827)"
         }
        ]
+      },
+      {
+       "text": "JBoss向けのhttpdではmod_sslの問題1件が直りましたが、RHEL本体ではまだです。",
+       "quotes": [
+        {
+         "file": "rhsa-115150.md",
+         "line": 40,
+         "text": "jbcs-httpd24-httpd: mod_ssl UAF in connection shutdown with HTTP/2 (CVE-2026-130807)"
+        }
+       ]
       }
      ]
     }
@@ -368,6 +388,16 @@
        "file": "rocky-113232.md",
        "line": 16,
        "text": "* mod_http2: mod_http2: race condition in host name lookups can lead to heap corruption and possible RCE (CVE-2026-137827)"
+      }
+     ]
+    },
+    {
+     "text": "SUSEは一部リリース済みですが、全体状態はPendingのままです。",
+     "quotes": [
+      {
+       "file": "suse-cve-137827.md",
+       "line": 23,
+       "text": "Overall state of this security issue: Pending"
       }
      ]
     }
@@ -542,6 +572,16 @@
          "text": "* mod_http2: mod_http2: race condition in host name lookups can lead to heap corruption and possible RCE (CVE-2026-137827)"
         }
        ]
+      },
+      {
+       "text": "SUSEは一部リリース済みですが、全体状態はPendingのままです。",
+       "quotes": [
+        {
+         "file": "suse-cve-137827.md",
+         "line": 23,
+         "text": "Overall state of this security issue: Pending"
+        }
+       ]
       }
      ]
     }
@@ -643,6 +683,16 @@
        "file": "amazon-alas-137827.md",
        "line": 64,
        "text": "[ALAS2023-2026-3618](https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3618.html)"
+      }
+     ]
+    },
+    {
+     "text": "SUSE-SU-2026:6025-1は12月16日公開で、対象はCVE-2026-137827のみです。",
+     "quotes": [
+      {
+       "file": "suse-cve-137827.md",
+       "line": 57,
+       "text": "[SUSE-SU-2026:6025-1](https://www.suse.com/support/update/announcement/2026/suse-su-20266025-1/), published Wed Dec 16 19:05:36 CET 2026"
       }
      ]
     }
@@ -817,6 +867,16 @@
          "text": "[ALAS2023-2026-3618](https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3618.html)"
         }
        ]
+      },
+      {
+       "text": "SUSE-SU-2026:6025-1は12月16日公開で、対象はCVE-2026-137827のみです。",
+       "quotes": [
+        {
+         "file": "suse-cve-137827.md",
+         "line": 57,
+         "text": "[SUSE-SU-2026:6025-1](https://www.suse.com/support/update/announcement/2026/suse-su-20266025-1/), published Wed Dec 16 19:05:36 CET 2026"
+        }
+       ]
       }
      ]
     }
@@ -897,6 +957,6 @@
   "他のfinder側の個別発表は探したが無い",
   "KUSANAGI公式ページは403で取得失敗",
   "NHSの言う公開PoCとStriga reproducerの同一性は未証明。",
-  "SUSE／Fedora公式、RHEL系mod_ssl系修正版（2026-12-15時点）。"
+  "Fedora公式、SLE主流の2.4.72系リリース、RHEL本体mod_ssl系修正版（2026-12-17時点）。"
  ]
 }

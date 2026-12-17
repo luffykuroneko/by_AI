@@ -1,7 +1,7 @@
 {
  "title": "Apache 2.4.72脆弱性とログ痕跡",
  "question": "Apache HTTP Server 2.4.72 で修正された14件の脆弱性と、その攻撃痕跡がどのログにどう残るか・grepでどう探すか",
- "stopped": "論点6件すべてに原文の場所が付いたため（論点5は一部のみ）。2026-12-11夜の再調査と2026-12-15追補（RHEL 8・Alma/Rocky・Amazon・RHEL系一部のみ）を本体へ取り込んで止めた。",
+ "stopped": "論点6件すべてに原文の場所が付いたため（論点5は一部のみ）。2026-12-15追補と2026-12-17追補（JBoss mod_ssl修正、SUSE一部リリース）を本体へ取り込んで止めた。",
  "claims": [
   {
    "claim": "この分野の知見はどこに集まっているか（媒体・言語圏）",
@@ -309,6 +309,27 @@
      "text": "[ALAS2023-2026-3618](https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3618.html)",
      "ja": "Amazon Linux 2023はALAS2023-2026-3618でFixed（公式）",
      "mark": "〔公式〕"
+    },
+    {
+     "file": "rhsa-115150.md",
+     "line": 40,
+     "text": "jbcs-httpd24-httpd: mod_ssl UAF in connection shutdown with HTTP/2 (CVE-2026-130807)",
+     "ja": "JBoss Core Services向けhttpdでmod_ssl系CVE-2026-130807が修正（RHEL本体ではない）",
+     "mark": "〔公式〕"
+    },
+    {
+     "file": "suse-cve-137827.md",
+     "line": 23,
+     "text": "Overall state of this security issue: Pending",
+     "ja": "SUSEの全体状態はPendingのまま",
+     "mark": "〔公式〕"
+    },
+    {
+     "file": "suse-cve-137827.md",
+     "line": 57,
+     "text": "[SUSE-SU-2026:6025-1](https://www.suse.com/support/update/announcement/2026/suse-su-20266025-1/), published Wed Dec 16 19:05:36 CET 2026",
+     "ja": "SUSE-SU-2026:6025-1が12月16日に公開（対象は137827のみ）",
+     "mark": "〔公式〕"
     }
    ],
    "note": " RHEL系errataはmod_http2系6件のみで、mod_ssl系は残る（2026-12-15追補）。"
@@ -340,6 +361,6 @@
   "認証回避系・htcacheclean専用のログ署名資料（探したが無い）",
   "SigmaHQ/Splunk/Sentinel公式リポジトリの検出ルール（探したが無い。Threadlinqsのみ）",
   "NHS CC-4917本文にPoC公開先へのリンクは無く、公開PoCがStriga reproducerそのものかは未証明。",
-  "SUSE／Fedoraの公式アドバイザリは2026-12-15時点でも未確認。RHEL系mod_ssl系（130807/121991/106165）の修正版は未提供。"
+  "Fedora公式は未確認。SLE 15 SP7／16系apache2 2.4.72系はQA中で未リリース、RHEL本体mod_ssl系修正版は未提供（2026-12-17時点）。"
  ]
 }
