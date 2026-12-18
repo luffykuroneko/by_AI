@@ -1,7 +1,7 @@
 {
  "title": "Apache 2.4.72脆弱性とログ痕跡",
  "question": "Apache HTTP Server 2.4.72 で修正された14件の脆弱性と、その攻撃痕跡がどのログにどう残るか・grepでどう探すか",
- "stopped": "論点6件すべてに原文の場所が付いたため（論点5は一部のみ）。2026-12-15追補と2026-12-17追補（JBoss mod_ssl修正、SUSE一部リリース）を本体へ取り込んで止めた。",
+ "stopped": "論点6件すべてに原文の場所が付いたため（論点5は一部のみ）。2026-12-17追補と2026-12-18追補（旧CVE-2024-38474のKEV追加）を本体へ取り込んで止めた。",
  "claims": [
   {
    "claim": "この分野の知見はどこに集まっているか（媒体・言語圏）",
@@ -60,7 +60,7 @@
   {
    "claim": "Critical CVE-2026-137827 の原典・一次発表、悪用・PoC、どこで失敗するか（再調査: 公開PoC・悪用・KEVの現在）",
    "status": "根拠あり",
-   "note": "発見者Dmitrukのwrite-upが原典。公開PoCはcrash reproducerのみ、悪用は確認されていない。",
+   "note": "発見者Dmitrukのwrite-upが原典。公開PoCはcrash reproducerのみ、悪用は確認されていない。 KEVカタログ本体（2026.12.17版）でCVE-2024-38474の期限2026-12-19・ランサムウェアUnknown・forensic triage Yesを確認、CVE-2026-137827は未掲載。",
    "quotes": [
     {
      "file": "striga-h2oodwink.md",
@@ -138,6 +138,13 @@
      "text": "none of 8 tracked WAF vendors with a public rule changelog names a rule for CVE-2026-137827",
      "ja": "追跡中のWAFベンダー8社の公開changelogにCVE-2026-137827のルール名なし",
      "mark": "〔まとめ〕"
+    },
+    {
+     "file": "cisa-kev-2026-12-16.md",
+     "line": 26,
+     "text": "[CVE-2024-38474](https://www.cve.org/CVERecord?id=CVE-2024-38474) Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability",
+     "ja": "旧CVE-2024-38474（mod_rewrite）が2026-12-16にKEVへ追加。2.4.72の14件とは別件",
+     "mark": "〔公式〕"
     }
    ]
   },

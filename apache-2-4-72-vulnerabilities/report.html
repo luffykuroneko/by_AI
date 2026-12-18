@@ -97,7 +97,7 @@ footer{margin-top:2rem;font-size:.8rem}
 <section class="sheet">
 <h1>Apache 2.4.72脆弱性とログ痕跡</h1>
 <p class="lead">調べたこと: Apache HTTP Server 2.4.72 で修正された14件の脆弱性と、その攻撃痕跡がどのログにどう残るか・grepでどう探すか</p>
-<p class="lead">調査を区切った理由: 論点6件すべてに原文の場所が付いたため（論点5は一部のみ）。2026-12-15追補と2026-12-17追補（JBoss mod_ssl修正、SUSE一部リリース）を本体へ取り込んで止めた。</p>
+<p class="lead">調査を区切った理由: 論点6件すべてに原文の場所が付いたため（論点5は一部のみ）。2026-12-17追補と2026-12-18追補（旧CVE-2024-38474のKEV追加）を本体へ取り込んで止めた。</p>
 </section>
 <section class="sheet"><h2>この分野の知見はどこに集まっているか（媒体・言語圏）<span class="status">根拠あり</span></h2>
 <p class="note">一次情報はApache公式・発見者・ディストリビューション（英語）、日本語はJVN・窓の杜・Ostorlab日本語版など。</p>
@@ -140,7 +140,7 @@ footer{margin-top:2rem;font-size:.8rem}
 </figure>
 </section>
 <section class="sheet"><h2>Critical CVE-2026-137827 の原典・一次発表、悪用・PoC、どこで失敗するか（再調査: 公開PoC・悪用・KEVの現在）<span class="status">根拠あり</span></h2>
-<p class="note">発見者Dmitrukのwrite-upが原典。公開PoCはcrash reproducerのみ、悪用は確認されていない。</p>
+<p class="note">発見者Dmitrukのwrite-upが原典。公開PoCはcrash reproducerのみ、悪用は確認されていない。 KEVカタログ本体（2026.12.17版）でCVE-2024-38474の期限2026-12-19・ランサムウェアUnknown・forensic triage Yesを確認、CVE-2026-137827は未掲載。</p>
 <figure class="quote">
 <blockquote lang="en">The name is stored first and checked against forward DNS afterwards. An attacker who controls only the PTR record of their own address gets the store; the request is then refused with 403, which nobody minds.</blockquote>
 <p class="ja"><span class="tag">訳</span>名前は先に保存され、正引き確認は後。自分のPTRだけを制御する攻撃者でも保存が起き、リクエストは403で拒否される</p>
@@ -206,6 +206,12 @@ footer{margin-top:2rem;font-size:.8rem}
 <p class="ja"><span class="tag">訳</span>追跡中のWAFベンダー8社の公開changelogにCVE-2026-137827のルール名なし</p>
 <figcaption><code>vigilbase.md:5</code> <a class="src" href="https://cve.vigilbase.com/cve/CVE-2026-137827" target="_blank" rel="noopener noreferrer">元のページを開く<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a> <span class="mark">〔まとめ〕</span></figcaption>
 <details><summary>前後を読む（1〜11行）</summary><pre lang="en"><span class=""><b>1</b> [Exploited CVEs](https://cve.vigilbase.com/)/CVE-2026-137827</span><span class=""><b>3</b> # Apache HTTP Server: mod_http2 RCE via host name lookups</span><span class="hit"><b>5</b> As of 11 December 2026, none of 8 tracked WAF vendors with a public rule changelog names a rule for CVE-2026-137827. We have no current successful read of F5&#x27;s changelog, so its claims here may be out of date. No claim is not proof of no protection: generic rules may still catch it. We have not measured it: we replay public nuclei exploit templates, and we have none for it yet. [How we know](https://cve.vigilbase.com/methodology)</span><span class=""><b>7</b> MonitorNot in CISA KEVPublic exploit code[Trending #6](https://cve.vigilbase.com/trending)CWE-820</span><span class=""><b>9</b> Edge rules</span><span class=""><b>11</b> 0/8</span></pre></details>
+</figure>
+<figure class="quote">
+<blockquote lang="en">[CVE-2024-38474](https://www.cve.org/CVERecord?id=CVE-2024-38474) Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability</blockquote>
+<p class="ja"><span class="tag">訳</span>旧CVE-2024-38474（mod_rewrite）が2026-12-16にKEVへ追加。2.4.72の14件とは別件</p>
+<figcaption><code>cisa-kev-2026-12-16.md:26</code> <a class="src" href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">元のページを開く<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a> <span class="mark">〔公式〕</span></figcaption>
+<details><summary>前後を読む（20〜32行）</summary><pre lang="en"><span class=""><b>20</b> [CVE-2024-3157](https://www.cve.org/CVERecord?id=CVE-2024-3157) Google Chromium Out-of-Bounds Write Vulnerability</span><span class=""><b>22</b> [CVE-2024-25608](https://www.cve.org/CVERecord?id=CVE-2024-25608) Liferay Portal and DXP Open Redirect Vulnerability</span><span class=""><b>24</b> [CVE-2024-37152](https://www.cve.org/CVERecord?id=CVE-2024-37152) Argo Project Argo CD Improper Authentication Vulnerability</span><span class="hit"><b>26</b> [CVE-2024-38474](https://www.cve.org/CVERecord?id=CVE-2024-38474) Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability</span><span class=""><b>28</b> [CVE-2025-4123](https://www.cve.org/CVERecord?id=CVE-2025-4123) Grafana Cross-Site Scripting and Open Redirect Vulnerability</span><span class=""><b>30</b> [CVE-2025-4388](https://www.cve.org/CVERecord?id=CVE-2025-4388) Liferay Portal and DXP Cross-Site Scripting Vulnerability</span><span class=""><b>32</b> [CVE-2025-4576](https://www.cve.org/CVERecord?id=CVE-2025-4576) Liferay Portal and DXP Cross-Site Scripting Vulnerability</span></pre></details>
 </figure>
 </section>
 <section class="sheet"><h2>どのログにどんな痕跡が残るか、grep検索文の裏付け、痕跡が残らない／誤検知の条件<span class="status">根拠あり</span></h2>

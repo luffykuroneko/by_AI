@@ -1,7 +1,7 @@
 {
  "title": "Apache 2.4.72脆弱性とログ痕跡",
  "question": "Apache HTTP Server 2.4.72 で修正された14件の脆弱性と、その攻撃痕跡がどのログにどう残るか・grepでどう探すか",
- "stopped": "論点6件すべてに原文の場所が付いたため（論点5は一部のみ）。2026-12-15追補と2026-12-17追補（JBoss mod_ssl修正、SUSE一部リリース）を本体へ取り込んで止めた。",
+ "stopped": "論点6件すべてに原文の場所が付いたため（論点5は一部のみ）。2026-12-17追補と2026-12-18追補（旧CVE-2024-38474のKEV追加）を本体へ取り込んで止めた。",
  "claims": [
   {
    "claim": "この分野の知見はどこに集まっているか（媒体・言語圏）",
@@ -103,6 +103,16 @@
        "file": "rhsa-115150.md",
        "line": 40,
        "text": "jbcs-httpd24-httpd: mod_ssl UAF in connection shutdown with HTTP/2 (CVE-2026-130807)"
+      }
+     ]
+    },
+    {
+     "text": "2.4.72の14件とは別に、古いApacheの脆弱性CVE-2024-38474が悪用確認済みとしてKEVに入りました。",
+     "quotes": [
+      {
+       "file": "cisa-kev-2026-12-16.md",
+       "line": 26,
+       "text": "[CVE-2024-38474](https://www.cve.org/CVERecord?id=CVE-2024-38474) Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability"
       }
      ]
     }
@@ -210,6 +220,16 @@
          "file": "nhs-cc4917.md",
          "line": 25,
          "text": "A public proof-of-concept (PoC) has been released for CVE-2026-137827, demonstrating denial of service through Apache HTTP Server process crashes. The PoC does not demonstrate remote code execution"
+        }
+       ]
+      },
+      {
+       "text": "2.4.72の14件とは別に、古いApacheの脆弱性CVE-2024-38474が悪用確認済みとしてKEVに入りました。",
+       "quotes": [
+        {
+         "file": "cisa-kev-2026-12-16.md",
+         "line": 26,
+         "text": "[CVE-2024-38474](https://www.cve.org/CVERecord?id=CVE-2024-38474) Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability"
         }
        ]
       }
@@ -400,6 +420,16 @@
        "text": "Overall state of this security issue: Pending"
       }
      ]
+    },
+    {
+     "text": "CVE-2024-38474はmod_rewriteのエンコーディング問題で、上流2.4.60で修正済みです。",
+     "quotes": [
+      {
+       "file": "cisa-kev-2026-12-16.md",
+       "line": 26,
+       "text": "Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability"
+      }
+     ]
     }
    ],
    "terms": [
@@ -505,6 +535,16 @@
          "file": "nhs-cc4917.md",
          "line": 27,
          "text": "The NHS England National CSOC assess exploitation as likely."
+        }
+       ]
+      },
+      {
+       "text": "CVE-2024-38474はmod_rewriteのエンコーディング問題で、上流2.4.60で修正済みです。",
+       "quotes": [
+        {
+         "file": "cisa-kev-2026-12-16.md",
+         "line": 26,
+         "text": "Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability"
         }
        ]
       }
@@ -695,6 +735,16 @@
        "text": "[SUSE-SU-2026:6025-1](https://www.suse.com/support/update/announcement/2026/suse-su-20266025-1/), published Wed Dec 16 19:05:36 CET 2026"
       }
      ]
+    },
+    {
+     "text": "KEVカタログ本体で期限とランサムウェア使用Unknownを確認しました。2.4.72の14件はKEV未掲載のままです。",
+     "quotes": [
+      {
+       "file": "cisa-kev-2026-12-16.md",
+       "line": 26,
+       "text": "[CVE-2024-38474](https://www.cve.org/CVERecord?id=CVE-2024-38474)"
+      }
+     ]
     }
    ],
    "terms": [
@@ -790,6 +840,16 @@
          "file": "vigilbase.md",
          "line": 5,
          "text": "none of 8 tracked WAF vendors with a public rule changelog names a rule for CVE-2026-137827"
+        }
+       ]
+      },
+      {
+       "text": "KEVカタログ本体で期限とランサムウェア使用Unknownを確認しました。2.4.72の14件はKEV未掲載のままです。",
+       "quotes": [
+        {
+         "file": "cisa-kev-2026-12-16.md",
+         "line": 26,
+         "text": "[CVE-2024-38474](https://www.cve.org/CVERecord?id=CVE-2024-38474)"
         }
        ]
       }
