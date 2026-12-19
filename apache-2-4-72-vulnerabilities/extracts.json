@@ -1,7 +1,7 @@
 {
  "title": "Apache 2.4.72脆弱性とログ痕跡",
  "question": "Apache HTTP Server 2.4.72 で修正された14件の脆弱性と、その攻撃痕跡がどのログにどう残るか・grepでどう探すか",
- "stopped": "論点6件すべてに原文の場所が付いたため（論点5は一部のみ）。2026-12-17追補と2026-12-18追補（旧CVE-2024-38474のKEV追加）を本体へ取り込んで止めた。",
+ "stopped": "論点6件すべてに原文の場所が付いたため（論点5は一部のみ）。2026-12-19追補（SUSE主流SLE 15 SP7が2.4.72系でReleased）を本体へ取り込んで止めた。",
  "claims": [
   {
    "claim": "この分野の知見はどこに集まっているか（媒体・言語圏）",
@@ -337,9 +337,16 @@
      "text": "[SUSE-SU-2026:6025-1](https://www.suse.com/support/update/announcement/2026/suse-su-20266025-1/), published Wed Dec 16 19:05:36 CET 2026",
      "ja": "SUSE-SU-2026:6025-1が12月16日に公開（対象は137827のみ）",
      "mark": "〔公式〕"
+    },
+    {
+     "file": "suse-su-20266089-1.md",
+     "line": 295,
+     "text": "An update that solves 14 vulnerabilities can now be installed.",
+     "ja": "SUSE-SU-2026:6089-1は14件すべてを解消。SLE 15 SP7は2.4.72-150700.4.33.1",
+     "mark": "〔公式〕"
     }
    ],
-   "note": " RHEL系errataはmod_http2系6件のみで、mod_ssl系は残る（2026-12-15追補）。"
+   "note": " RHEL系errataはmod_http2系6件のみで、mod_ssl系は残る（2026-12-15追補）。 SUSE主流SLE 15 SP7と16.1はReleased（14件すべて）、SLES 16.0はQA中、全体表示はPending。"
   }
  ],
  "disagreements": [

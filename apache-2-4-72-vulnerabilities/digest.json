@@ -1,7 +1,7 @@
 {
  "title": "Apache 2.4.72脆弱性とログ痕跡",
  "question": "Apache HTTP Server 2.4.72 で修正された14件の脆弱性と、その攻撃痕跡がどのログにどう残るか・grepでどう探すか",
- "stopped": "論点6件すべてに原文の場所が付いたため（論点5は一部のみ）。2026-12-17追補と2026-12-18追補（旧CVE-2024-38474のKEV追加）を本体へ取り込んで止めた。",
+ "stopped": "論点6件すべてに原文の場所が付いたため（論点5は一部のみ）。2026-12-19追補（SUSE主流SLE 15 SP7が2.4.72系でReleased）を本体へ取り込んで止めた。",
  "claims": [
   {
    "claim": "この分野の知見はどこに集まっているか（媒体・言語圏）",
@@ -113,6 +113,16 @@
        "file": "cisa-kev-2026-12-16.md",
        "line": 26,
        "text": "[CVE-2024-38474](https://www.cve.org/CVERecord?id=CVE-2024-38474) Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability"
+      }
+     ]
+    },
+    {
+     "text": "SUSE主流SLE 15 SP7でも14件すべてを閉じる更新が出ました。",
+     "quotes": [
+      {
+       "file": "suse-su-20266089-1.md",
+       "line": 295,
+       "text": "An update that solves 14 vulnerabilities can now be installed."
       }
      ]
     }
@@ -230,6 +240,16 @@
          "file": "cisa-kev-2026-12-16.md",
          "line": 26,
          "text": "[CVE-2024-38474](https://www.cve.org/CVERecord?id=CVE-2024-38474) Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability"
+        }
+       ]
+      },
+      {
+       "text": "SUSE主流SLE 15 SP7でも14件すべてを閉じる更新が出ました。",
+       "quotes": [
+        {
+         "file": "suse-su-20266089-1.md",
+         "line": 295,
+         "text": "An update that solves 14 vulnerabilities can now be installed."
         }
        ]
       }
@@ -430,6 +450,16 @@
        "text": "Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability"
       }
      ]
+    },
+    {
+     "text": "SUSE-SU-2026:6089-1はapache2を2.4.72へ更新します。",
+     "quotes": [
+      {
+       "file": "suse-su-20266089-1.md",
+       "line": 333,
+       "text": "Updated to version 2.4.72 (bsc#1294594)"
+      }
+     ]
     }
    ],
    "terms": [
@@ -545,6 +575,16 @@
          "file": "cisa-kev-2026-12-16.md",
          "line": 26,
          "text": "Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability"
+        }
+       ]
+      },
+      {
+       "text": "SUSE-SU-2026:6089-1はapache2を2.4.72へ更新します。",
+       "quotes": [
+        {
+         "file": "suse-su-20266089-1.md",
+         "line": 333,
+         "text": "Updated to version 2.4.72 (bsc#1294594)"
         }
        ]
       }
@@ -745,6 +785,16 @@
        "text": "[CVE-2024-38474](https://www.cve.org/CVERecord?id=CVE-2024-38474)"
       }
      ]
+    },
+    {
+     "text": "SLE 15 SP7のパッケージは2.4.72-150700.4.33.1です。SLES 16.0はQA中のままです。",
+     "quotes": [
+      {
+       "file": "suse-su-20266089-1.md",
+       "line": 358,
+       "text": "apache2-2.4.72-150700.4.33.1"
+      }
+     ]
     }
    ],
    "terms": [
@@ -850,6 +900,16 @@
          "file": "cisa-kev-2026-12-16.md",
          "line": 26,
          "text": "[CVE-2024-38474](https://www.cve.org/CVERecord?id=CVE-2024-38474)"
+        }
+       ]
+      },
+      {
+       "text": "SLE 15 SP7のパッケージは2.4.72-150700.4.33.1です。SLES 16.0はQA中のままです。",
+       "quotes": [
+        {
+         "file": "suse-su-20266089-1.md",
+         "line": 358,
+         "text": "apache2-2.4.72-150700.4.33.1"
         }
        ]
       }

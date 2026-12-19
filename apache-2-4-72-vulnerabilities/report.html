@@ -97,7 +97,7 @@ footer{margin-top:2rem;font-size:.8rem}
 <section class="sheet">
 <h1>Apache 2.4.72脆弱性とログ痕跡</h1>
 <p class="lead">調べたこと: Apache HTTP Server 2.4.72 で修正された14件の脆弱性と、その攻撃痕跡がどのログにどう残るか・grepでどう探すか</p>
-<p class="lead">調査を区切った理由: 論点6件すべてに原文の場所が付いたため（論点5は一部のみ）。2026-12-17追補と2026-12-18追補（旧CVE-2024-38474のKEV追加）を本体へ取り込んで止めた。</p>
+<p class="lead">調査を区切った理由: 論点6件すべてに原文の場所が付いたため（論点5は一部のみ）。2026-12-19追補（SUSE主流SLE 15 SP7が2.4.72系でReleased）を本体へ取り込んで止めた。</p>
 </section>
 <section class="sheet"><h2>この分野の知見はどこに集まっているか（媒体・言語圏）<span class="status">根拠あり</span></h2>
 <p class="note">一次情報はApache公式・発見者・ディストリビューション（英語）、日本語はJVN・窓の杜・Ostorlab日本語版など。</p>
@@ -272,7 +272,7 @@ footer{margin-top:2rem;font-size:.8rem}
 </figure>
 </section>
 <section class="sheet"><h2>修正版・回避策・影響確認（バージョン／設定）の原典（再調査: ディストリ別修正版を公式で裏付ける）<span class="status">根拠あり</span></h2>
-<p class="note"> RHEL系errataはmod_http2系6件のみで、mod_ssl系は残る（2026-12-15追補）。</p>
+<p class="note"> RHEL系errataはmod_http2系6件のみで、mod_ssl系は残る（2026-12-15追補）。 SUSE主流SLE 15 SP7と16.1はReleased（14件すべて）、SLES 16.0はQA中、全体表示はPending。</p>
 <figure class="quote">
 <blockquote lang="en">Users are recommended to upgrade to version 2.4.72, which fixes this issue.</blockquote>
 <p class="ja"><span class="tag">訳</span>2.4.72への更新が推奨される</p>
@@ -368,6 +368,12 @@ footer{margin-top:2rem;font-size:.8rem}
 <p class="ja"><span class="tag">訳</span>SUSE-SU-2026:6025-1が12月16日に公開（対象は137827のみ）</p>
 <figcaption><code>suse-cve-137827.md:57</code> <a class="src" href="https://www.suse.com/es-es/security/cve/CVE-2026-137827.html" target="_blank" rel="noopener noreferrer">元のページを開く<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a> <span class="mark">〔公式〕</span></figcaption>
 <details><summary>前後を読む（51〜63行）</summary><pre lang="en"><span class=""><b>51</b> CVSSv3 Version 3.1 3.1</span><span class=""><b>53</b> SUSE Bugzilla entry: [1294594](https://bugzilla.suse.com/show_bug.cgi?id=1294594) [IN_PROGRESS]</span><span class=""><b>55</b> ### SUSE Security Advisories:</span><span class="hit"><b>57</b> [SUSE-SU-2026:6025-1](https://www.suse.com/support/update/announcement/2026/suse-su-20266025-1/), published Wed Dec 16 19:05:36 CET 2026</span><span class=""><b>59</b> ### List of released packages</span><span class=""><b>61</b> Product(s) Fixed package version(s) References</span><span class=""><b>63</b> Container elemental/elemental-lifecycle-manager:latest</span></pre></details>
+</figure>
+<figure class="quote">
+<blockquote lang="en">An update that solves 14 vulnerabilities can now be installed.</blockquote>
+<p class="ja"><span class="tag">訳</span>SUSE-SU-2026:6089-1は14件すべてを解消。SLE 15 SP7は2.4.72-150700.4.33.1</p>
+<figcaption><code>suse-su-20266089-1.md:295</code> <a class="src" href="https://www.suse.com/support/update/announcement/2026/suse-su-20266089-1/" target="_blank" rel="noopener noreferrer">元のページを開く<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a> <span class="mark">〔公式〕</span></figcaption>
+<details><summary>前後を読む（289〜301行）</summary><pre lang="en"><span class=""><b>289</b> SUSE Linux Enterprise Server 15 SP7</span><span class=""><b>291</b> SUSE Linux Enterprise Server for SAP Applications 15 SP7</span><span class=""><b>293</b> SUSE Package Hub 15 15-SP7</span><span class="hit"><b>295</b> An update that solves 14 vulnerabilities can now be installed.</span><span class=""><b>297</b> ## Description:</span><span class=""><b>299</b> This update for apache2 fixes the following issue:</span><span class=""><b>301</b> CVE-2026-58577: mod_http2: use after free in nghttp2 user_data. (bsc#1294594)</span></pre></details>
 </figure>
 </section>
 <section class="sheet"><h2>食い違い: 深刻度の評価（CVE-2026-137827）</h2>
