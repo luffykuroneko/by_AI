@@ -1,7 +1,7 @@
 {
  "title": "Apache 2.4.72脆弱性とログ痕跡",
  "question": "Apache HTTP Server 2.4.72 で修正された14件の脆弱性と、その攻撃痕跡がどのログにどう残るか・grepでどう探すか",
- "stopped": "論点6件すべてに原文の場所が付いたため（論点5は一部のみ）。2026-12-20追補（SLES 16.0がReleased、主流SLE完了）を本体へ取り込んで止めた。",
+ "stopped": "論点6件すべてに原文の場所が付いたため（論点5は一部のみ）。2026-12-21・12-22朝・12-22午後追補（RHEL 8/9/10 mod_ssl系errata、Fedora 44/45）を本体へ取り込んで止めた。",
  "claims": [
   {
    "claim": "この分野の知見はどこに集まっているか（媒体・言語圏）",
@@ -133,6 +133,16 @@
        "file": "suse-cve-137827-2026-12-20.md",
        "line": 441,
        "text": "apache2 >= 2.4.72-160000.1.1"
+      }
+     ]
+    },
+    {
+     "text": "RHEL本体mod_ssl系の残件は8/9/10とも閉じました。",
+     "quotes": [
+      {
+       "file": "rhsa-119901.md",
+       "line": 46,
+       "text": "httpd: mod_ssl UAF in connection shutdown with HTTP/2 (CVE-2026-130807)"
       }
      ]
     }
@@ -270,6 +280,16 @@
          "file": "suse-cve-137827-2026-12-20.md",
          "line": 441,
          "text": "apache2 >= 2.4.72-160000.1.1"
+        }
+       ]
+      },
+      {
+       "text": "RHEL本体mod_ssl系の残件は8/9/10とも閉じました。",
+       "quotes": [
+        {
+         "file": "rhsa-119901.md",
+         "line": 46,
+         "text": "httpd: mod_ssl UAF in connection shutdown with HTTP/2 (CVE-2026-130807)"
         }
        ]
       }
@@ -490,6 +510,16 @@
        "text": "apache2 >= 2.4.72-160000.1.1"
       }
      ]
+    },
+    {
+     "text": "RHEL 9のerrataはmod_ssl系3件を列挙しています。",
+     "quotes": [
+      {
+       "file": "rhsa-119901.md",
+       "line": 44,
+       "text": "httpd: mod_ssl HTTP/2 per-location authentication bypass (CVE-2026-106165)"
+      }
+     ]
     }
    ],
    "terms": [
@@ -625,6 +655,16 @@
          "file": "suse-cve-137827-2026-12-20.md",
          "line": 441,
          "text": "apache2 >= 2.4.72-160000.1.1"
+        }
+       ]
+      },
+      {
+       "text": "RHEL 9のerrataはmod_ssl系3件を列挙しています。",
+       "quotes": [
+        {
+         "file": "rhsa-119901.md",
+         "line": 44,
+         "text": "httpd: mod_ssl HTTP/2 per-location authentication bypass (CVE-2026-106165)"
         }
        ]
       }
@@ -845,6 +885,16 @@
        "text": "apache2 >= 2.4.72-160000.1.1"
       }
      ]
+    },
+    {
+     "text": "Fedora 45はhttpd 2.4.72-3.fc45へ更新されました。44は二次確認です。",
+     "quotes": [
+      {
+       "file": "fedora-lwn-1114537.md",
+       "line": 8,
+       "text": "[SECURITY] Fedora 45 Update: httpd-2.4.72-3.fc45"
+      }
+     ]
     }
    ],
    "terms": [
@@ -970,6 +1020,16 @@
          "file": "suse-cve-137827-2026-12-20.md",
          "line": 441,
          "text": "apache2 >= 2.4.72-160000.1.1"
+        }
+       ]
+      },
+      {
+       "text": "Fedora 45はhttpd 2.4.72-3.fc45へ更新されました。44は二次確認です。",
+       "quotes": [
+        {
+         "file": "fedora-lwn-1114537.md",
+         "line": 8,
+         "text": "[SECURITY] Fedora 45 Update: httpd-2.4.72-3.fc45"
         }
        ]
       }
